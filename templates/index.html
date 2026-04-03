@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Heart Disease Prediction</title>
+</head>
+<body>
+    <h2>Heart Disease Prediction</h2>
+
+    <form action="/predict" method="post">
+        ID: <input type="text" name="id" required><br><br>
+        Age: <input type="text" name="age" required><br><br>
+        Treated BP (trestbps): <input type="text" name="trestbps" required><br><br>
+        Cholesterol: <input type="text" name="chol" required><br><br>
+        Max Heart Rate (thalch): <input type="text" name="thalch" required><br><br>
+        Oldpeak: <input type="text" name="oldpeak" required><br><br>
+        CA: <input type="text" name="ca" required><br><br>
+
+        Sex:
+        <select name="sex" required>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+        </select><br><br>
+
+        Dataset:
+        <select name="dataset" required>
+            <option value="Hungary">Hungary</option>
+            <option value="Switzerland">Switzerland</option>
+            <option value="VA Long Beach">VA Long Beach</option>
+        </select><br><br>
+
+        Chest Pain (cp):
+        <select name="cp" required>
+            <option value="typical angina">Typical Angina</option>
+            <option value="atypical angina">Atypical Angina</option>
+            <option value="non-anginal">Non-anginal</option>
+        </select><br><br>
+
+        FBS (fbs):
+        <select name="fbs" required>
+            <option value="True">True</option>
+            <option value="False">False</option>
+        </select><br><br>
+
+        Resting ECG (restecg):
+        <select name="restecg" required>
+            <option value="normal">Normal</option>
+            <option value="st-t abnormality">ST-T Abnormality</option>
+        </select><br><br>
+
+        Exercise induced angina (exang):
+        <select name="exang" required>
+            <option value="True">Yes</option>
+            <option value="False">No</option>
+        </select><br><br>
+
+        Slope:
+        <select name="slope" required>
+            <option value="flat">Flat</option>
+            <option value="upsloping">Upsloping</option>
+        </select><br><br>
+
+        Thal:
+        <select name="thal" required>
+            <option value="normal">Normal</option>
+            <option value="reversable defect">Reversable defect</option>
+        </select><br><br>
+
+        <input type="submit" value="Predict">
+    </form>
+
+    {% if prediction_text %}
+    <h3>Prediction: {{ prediction_text }}</h3>
+    {% endif %}
+</body>
+</html>
